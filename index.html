@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Math Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>🧮 Math Quiz</h1>
+    <p class="tagline">Train quick mental math — no signup, no fuss.</p>
+  </header>
+
+  <main class="card">
+    <!-- Controls -->
+    <section class="controls" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+
+      <div class="control-row">
+        <div class="control">
+          <label class="label">Operations</label>
+          <div class="ops">
+            <label><input type="checkbox" class="op" value="+" checked> +</label>
+            <label><input type="checkbox" class="op" value="-" checked> −</label>
+            <label><input type="checkbox" class="op" value="*" checked> ×</label>
+            <label><input type="checkbox" class="op" value="/" checked> ÷</label>
+          </div>
+        </div>
+
+        <div class="control">
+          <label for="difficulty" class="label">Difficulty</label>
+          <select id="difficulty" aria-label="Difficulty">
+            <option value="easy">Easy (0–10)</option>
+            <option value="medium" selected>Medium (0–50)</option>
+            <option value="hard">Hard (0–99)</option>
+            <option value="insane">Insane (0–999)</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="mode" class="label">Mode</label>
+          <select id="mode" aria-label="Mode">
+            <option value="classic" selected>10 Questions</option>
+            <option value="timed">Timed (60s)</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label for="timerPerQ" class="label">Per-Question Timer</label>
+          <select id="timerPerQ" aria-label="Per question timer">
+            <option value="off" selected>Off</option>
+            <option value="10">10s</option>
+            <option value="20">20s</option>
+            <option value="30">30s</option>
+          </select>
+        </div>
+
+        <button id="startBtn" class="btn primary" aria-label="Start quiz">Start ▶</button>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="quiz hidden" aria-live="polite">
+      <div class="top-bar">
+        <div class="stat"><strong>Q:</strong> <span id="qIndex">0</span>/<span id="qTotal">10</span></div>
+        <div class="stat"><strong>Score:</strong> <span id="score">0</span></div>
+        <div class="stat"><strong>Best:</strong> <span id="bestScore">0</span></div>
+        <div class="timer-wrap" role="timer" aria-live="off">
+          <div id="timerText" class="timer-text">—</div>
+          <div class="timer-bar"><span id="timerFill"></span></div>
+        </div>
+      </div>
+
+      <div class="question">
+        <div id="expr" class="expr" aria-label="Math expression">—</div>
+        <form id="answerForm" autocomplete="off">
+          <input id="answer" inputmode="numeric" pattern="[0-9\-]*" class="answer" placeholder="Type answer…" aria-label="Your answer" />
+          <button class="btn" type="submit">Submit ⏎</button>
+          <button class="btn ghost" type="button" id="skipBtn" title="Skip (Space)">Skip ⏭</button>
+        </form>
+        <div id="feedback" class="feedback" aria-live="assertive"></div>
+      </div>
+
+      <div class="progress">
+        <div id="progressFill"></div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="results hidden" aria-live="polite">
+      <h2>Results</h2>
+      <p class="summary">
+        Score: <strong id="finalScore">0</strong> • Correct: <span id="correctCount">0</span> • Incorrect: <span id="wrongCount">0</span>
+      </p>
+      <div id="history" class="history"></div>
+      <div class="actions">
+        <button id="playAgainBtn" class="btn primary">Play Again</button>
+        <button id="shareBtn" class="btn">Share</button>
+        <button id="clearBestBtn" class="btn danger">Reset Best</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>Tip: Press <kbd>Enter</kbd> to submit, <kbd>Space</kbd> to skip.</small>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
